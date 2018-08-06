@@ -28,6 +28,7 @@
  json、带表头的csv文件本身有scheam，可以直接使用。
  普通文件需要使用以下方法指定scheam
 ##1.使用JavaBean
+beanLine 为DataSet<String>,先要转换成JavaRDD。
 ```
  JavaRDD<MoviesBean> movies1 = beanLine.javaRDD().map(x->{
             MoviesBean moviesBean = new MoviesBean();
@@ -38,6 +39,28 @@
             return moviesBean;
 
         });
+```
+ ##2.显式注入Schema
+```
+String schemaString = "userID gender age occupation zipcode";
+List<StructField> fields = new ArrayList<>();
+for (String fieldName : schemaString.split(" ")) { 
+   StructField field = DataTypes.createStructField(fieldName, DataTypes.StringType, true);  
+  fields.add(field);
+}
+StructType schema = DataTypes.createStructType(fields);
+JavaRDD<String> peopleRDD = spark.sparkContext()
+                           .textFile("data/ml-1m/users.dat", 1)
+                           .toJavaRDD();
+JavaRDD<Row> rowRDD = peopleRDD.map(new Function<String, Row>() { 
+   @Override 
+   public Row call(String record) throws Exception {  
+      String[] attributes = record.split("::");     
+   return RowFactory.create(attributes);    
+}});
+Dataset<Row> userDataFrame = spark.createDataFrame(rowRDD, schema);
+userDataFrame.count();
+
 ```
 
 
