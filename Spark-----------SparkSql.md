@@ -25,9 +25,9 @@
   Dataset<Row> datasetline = sparkSession.read().text("/Users/zhangyafei/Documents/bigdata/data/movies.dat");
 ```
 # 第三步、指定scheam
- json、带表头的csv文件本身有scheam，可以直接使用。
- 普通文件需要使用以下方法指定scheam
-##1.使用JavaBean
+## json、带表头的csv文件本身有scheam，可以直接使用。
+## 普通文件需要使用以下方法指定scheam
+###  1.使用JavaBean
 beanLine 为DataSet<String>,先要转换成JavaRDD。
 ```
  JavaRDD<MoviesBean> movies1 = beanLine.javaRDD().map(x->{
@@ -40,7 +40,7 @@ beanLine 为DataSet<String>,先要转换成JavaRDD。
 
         });
 ```
- ##2.显式注入Schema
+ ### 2.显式注入Schema
 ```
 String schemaString = "userID gender age occupation zipcode";
 List<StructField> fields = new ArrayList<>();
