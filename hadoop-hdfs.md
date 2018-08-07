@@ -40,6 +40,7 @@ Configuration config = new Configuration();FileSystem hdfs = FileSystem.get(con
       Path myPath = new Path(path);
      // fs = myPath.getFileSystem(conf);
       fs = FileSystem.get(new URI(path),conf,"zkpk");//("zkpk"指定访问用户) permission denied
+     //这种方式来操作HDFS显然是不好的，因为任何人都可以伪装成root来对HDFS进行写操作，很有可能出现恶意攻击
 
       //fs.mkdirs(myPath);创建文件
       fs.delete(myPath, true); //删除文件
@@ -51,4 +52,3 @@ Configuration config = new Configuration();FileSystem hdfs = FileSystem.get(con
         fs.close();
     }
 ```
-
