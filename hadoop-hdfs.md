@@ -30,13 +30,25 @@ bin/hdfs dfs -ls hdfs://master:8020/tmp（可以访问远程节点？）
 Configuration config = new Configuration();FileSystem hdfs = FileSystem.get(config);Path srcPath = new Path(srcFile);Path dstPath = new Path(dstFile);hdfs.copyFromLocalFile(srcPath, dstPath);
 
 * 创建HDFS文件；
-  //byte[] buff – 文件内容
-  Configuration config = new Configuration();
-  FileSystem hdfs = FileSystem.get(config);
-  Path path = new Path(fileName);
-  FSDataOutputStream outputStream = hdfs.create(path);
-  outputStream.write(buff, 0, buff.length);
-  outputStream.close(); 
+```
+  String path = "hdfs://192.168.137.189:9000/user/zhangyafei/test/mkdirs-test";
+  FileSystem fs = null;
+    try {
+      System.out.println("Creating " + path + " on hdfs...");
+      Configuration conf = new Configuration();
+      // First create a new directory with mkdirs
+      Path myPath = new Path(path);
+     // fs = myPath.getFileSystem(conf);
+      fs = FileSystem.get(new URI(path),conf,"zkpk");//("zkpk"指定访问用户)
 
-
+      //fs.mkdirs(myPath);创建文件
+      fs.delete(myPath, true); //删除文件
+      System.out.println("Create " + path + " on hdfs successfully.");
+    } catch (Exception e) {
+      System.out.println("Exception:" + e);
+    } finally {
+      if(fs != null)
+        fs.close();
+    }
+```
 
