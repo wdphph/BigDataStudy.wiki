@@ -39,7 +39,7 @@ Configuration config = new Configuration();FileSystem hdfs = FileSystem.get(con
       // First create a new directory with mkdirs
       Path myPath = new Path(path);
      // fs = myPath.getFileSystem(conf);
-      fs = FileSystem.get(new URI(path),conf,"zkpk");//("zkpk"指定访问用户)
+      fs = FileSystem.get(new URI(path),conf,"zkpk");//("zkpk"指定访问用户) permission denied
 
       //fs.mkdirs(myPath);创建文件
       fs.delete(myPath, true); //删除文件
