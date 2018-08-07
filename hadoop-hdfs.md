@@ -5,8 +5,11 @@
 hadoop namenode -format
 
 如果不小心，格式化两次HDFS，怎么办？
+
 Step 1：关闭HDFS所有活的服务
+
 Step 2：删除hdfs-site.xml中配置dfs.namenode.name.dir和dfs.datanode.data.dir对应的目录
+
 Step 3：重新格式化并启动HDFS
 
 # 常用文件操作命令
