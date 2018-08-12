@@ -22,3 +22,24 @@
 
     Hbase（有中心节点）、cassandra（去中心化，自己提供一致性保证）、Impala（快速查询）、redis/memcache(作为缓存)、mysql（单节点请求）
 
+# 实时计算层
+
+* 实时数据收集 
+
+    agent---collector----kafka（数据缓冲，缓解数据处理不一致）-----storm、spark streaming、Flink
+
+* 实时数据分析
+  
+  storm、sparkStreaming
+
+* 视图存储数据库
+
+  HBase、Cassandra、 Impala、Redis(物联网数据，KV结构存储)/memcached、Mysql
+
+# 服务层
+
+  支持随机读、需要非常短的时间内返回结果、读取batch layer和speed layer结果，并对其归并。
+
+
+
+
