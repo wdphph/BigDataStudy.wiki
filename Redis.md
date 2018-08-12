@@ -6,7 +6,7 @@
 
 * 自定义Key的格式
 
-   例如 object-type:id:field 
+   例如 object-type: id :field 
 
 * Key不要太长
 
