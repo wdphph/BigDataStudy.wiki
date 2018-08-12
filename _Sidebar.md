@@ -17,6 +17,6 @@
 
 ## 课上项目
 
-* 双11日志批处理
+* [双11日志批处理](https://github.com/wdphph/BigDataStudy/wiki/课上实战项目一)
 
-* 双11日志实时处理
+* [双11日志实时处理](https://github.com/wdphph/BigDataStudy/wiki/课上实战项目二-Lambda架构)
