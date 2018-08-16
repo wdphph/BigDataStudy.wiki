@@ -1,4 +1,15 @@
 Yarn OOM错误，导致nodeManager进程挂掉
+
+内存监控
+
+Yarn-env.xml
+``
+YARN_OPTS="$YARN_OPTS -verbose:gc-XX:+PrintGCDetails -Xloggc:${YARN_LOG_DIR}/yarn-gc.log"
+``
+``
+export YARN_NODEMANAGER_HEAPSIZE=2048
+``
+
 ``
 <property>
         <name>mapred.child.java.opts</name>
