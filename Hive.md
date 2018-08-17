@@ -7,9 +7,7 @@ beeline
 #建立连接
 
 ``
-
 !connect jdbc:hive2://master:10000/default  zkpk zkpk
-
 ``
 
 #设置显示表头
