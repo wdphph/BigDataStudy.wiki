@@ -5,6 +5,7 @@
 beeline
 
 #建立连接
+
 ``
 !connect jdbc:hive2://master:10000/default  zkpk zkpk
 ``
@@ -14,6 +15,7 @@ beeline
 进入hive cli后 set hive.cli.print.header=true;
 
 partition数量超过默认值100
+
 ``
 set hive.exec.dynamic.partition=true;
 
