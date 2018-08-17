@@ -17,7 +17,6 @@ beeline
 partition数量超过默认值100
 
 ``
-
 set hive.exec.dynamic.partition=true;
 
 set hive.exec.dynamic.partition.mode=nonstrict;
@@ -27,5 +26,4 @@ set hive.exec.max.dynamic.partitions.pernode=10000;
 set hive.exec.max.dynamic.partitions=10000;
 
 set hive.exec.max.created.files=10000;
-
 ``
